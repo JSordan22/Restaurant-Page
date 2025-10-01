@@ -1,11 +1,29 @@
 import "./styles.css";
 import * as About from './modules/about.js';
+import * as Home from './modules/home.js';
 
 let parent = document.getElementById('content');
 
 let home = document.getElementById('home');
 let menu = document.getElementById('menu');
 let about = document.getElementById('about');
+
+function onDomLoad() {
+    let currPage = document.querySelector('button.active');
+    
+            console.log("home");
+    switch (true) {
+        case currPage === home:
+            Home.render(parent);
+            break;
+        case currPage === menu:
+            //Menu.render(parent);
+            break;
+        case currPage === about:
+            About.render(parent);
+            break;
+    }
+}
 
 function toggleClass(el) {
     home.classList.remove('active');
@@ -20,7 +38,7 @@ function clearPage() {
     
     switch (true) {
         case currPage === home:
-            //Home.unmount();
+            Home.unmount();
             break;
         case currPage === menu:
             //Menu.unmount();
@@ -33,6 +51,9 @@ function clearPage() {
 
 home.addEventListener('click', () => {
     clearPage();
+    if(!home.classList.contains('active')) {
+        Home.render(parent);
+    }
     toggleClass(home);
 });
 
@@ -48,3 +69,5 @@ about.addEventListener('click', () => {
     }
     toggleClass(about);
 });
+
+addEventListener("DOMContentLoaded", () => { onDomLoad() });

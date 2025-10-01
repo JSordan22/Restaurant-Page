@@ -8,14 +8,14 @@ function addData() {
     p.textContent = 'we are evil cafe muhahaha';
 }
 
-function appendElement(parent) {
+function appendElements(parent) {
     parent.appendChild(p);
 }
 
 export function render(parent) {
     makeElements();
     addData();
-    appendElement(parent);
+    appendElements(parent);
 }
 
 export function unmount() {
