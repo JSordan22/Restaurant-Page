@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Italianno&family=Single+Day&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap');
+
+:root {
+    --color-1: #AE9B7B;
+    --color-1_hover: #C6B9A2;
+    --color-2: #FFF;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 8px;
+}
+
+body {
+    height: 100dvh;
+    margin: 0 24rem;
+    background-image: url(images/background.png);
+    background-color: #1e1e1e;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: var(--color-2);
+    overflow: hidden;
+}
+
+header {
+    width: 100%;
+    margin: 3.6rem 0 24.8rem;
+    font-family: "Italianno", serif;
+    font-size: 8.8rem;
+    font-weight: 400;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+}
+
+header .logo  img {
+    width: 9rem;
+    height: 12rem;
+}
+
+header .logo h1 {
+    font-size: 8.8rem;
+    font-weight: 400;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 4rem;
+}
+
+header ul button {
+    all: unset;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+header ul button:not(.active):hover {
+    color: var(--color-1_hover);
+    transform: translateY(-3px);
+}
+
+header ul button.active {
+    color: var(--color-1);
+    position: relative;
+}
+
+/* taken from stack overflow */
+header ul button.active::after {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    background-color: var(--color-1);
+    border-radius: 50%;
+}
+
+#content {
+    font-family: 'Roboto Serif', serif;
+}
+
+#content p {
+    font-size: 4rem;
+    font-weight: 200;
+}
