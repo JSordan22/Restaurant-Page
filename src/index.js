@@ -1,5 +1,6 @@
 import "./styles.css";
 import * as About from './modules/about.js';
+import * as Menu from './modules/menu.js';
 import * as Home from './modules/home.js';
 
 let parent = document.getElementById('content');
@@ -17,7 +18,7 @@ function onDomLoad() {
             Home.render(parent);
             break;
         case currPage === menu:
-            //Menu.render(parent);
+            Menu.render(parent);
             break;
         case currPage === about:
             About.render(parent);
@@ -41,7 +42,7 @@ function clearPage() {
             Home.unmount();
             break;
         case currPage === menu:
-            //Menu.unmount();
+            Menu.unmount();
             break;
         case currPage === about:
             About.unmount();
@@ -59,6 +60,9 @@ home.addEventListener('click', () => {
 
 menu.addEventListener('click', () => {
     clearPage();
+    if(!menu.classList.contains('active')) {
+        Menu.render(parent);
+    }
     toggleClass(menu);
 });
 
